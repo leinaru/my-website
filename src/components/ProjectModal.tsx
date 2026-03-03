@@ -74,11 +74,11 @@ export function ProjectModal({ project, isOpen, onClose }: ProjectModalProps) {
                 {/* 左侧 - 图片展示 */}
                 <div className="relative bg-gray-100 min-h-[300px] lg:min-h-full">
                   {/* 图片轮播 */}
-                  <div className="absolute inset-0 flex items-center justify-center p-8">
-                    <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 border-3 border-black flex items-center justify-center">
-                      <span className="text-gray-500 font-medium">{project.title}</span>
-                    </div>
-                  </div>
+                  <img
+                    src={images[currentImageIndex]}
+                    alt={`${project.title} - ${currentImageIndex + 1}`}
+                    className="w-full h-full object-contain bg-gray-100"
+                  />
 
                   {/* 轮播控制 */}
                   {hasMultipleImages && (
