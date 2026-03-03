@@ -44,15 +44,12 @@ export function ProjectCard({ project, onClick, index }: ProjectCardProps) {
       <div className="brutal-card overflow-hidden bg-white">
         {/* 缩略图区域 */}
         <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
-          {/* 占位符 - 实际使用时替换为真实图片 */}
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-            <div className="text-center">
-              <div className={`w-16 h-16 ${config.color} border-3 border-black flex items-center justify-center mx-auto mb-2`}>
-                <Icon className="w-8 h-8 text-white" />
-              </div>
-              <span className="text-sm text-gray-500 font-medium">{project.title}</span>
-            </div>
-          </div>
+          {/* 项目缩略图 */}
+          <img
+            src={project.thumbnail}
+            alt={project.title}
+            className="w-full h-full object-cover"
+          />
 
           {/* 悬停遮罩 */}
           <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
